@@ -4,6 +4,17 @@ All notable changes to Dolphy Enhanced are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses `versionCode = MAJOR * 10 + MINOR` (`3.9` → `39`).
 
+## [Unreleased]
+
+### Changed
+
+- README: dedicated section for HID IR dongles and USB-serial chips — not
+  driven, "USB device not supported" dialog in 3.9, and workarounds (built-in
+  IR phone, supported ZaZa/Tiqiaa/Tview or ElkSmart/Ocrustar dongle, or the
+  dongle vendor app). README also explains the Android install errors
+  `INSTALL_PARSE_FAILED_NO_CERTIFICATES` (damaged or modified APK) and
+  `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (another signing key).
+
 ## [3.9] — 2026-12-17
 
 ### Fixed
@@ -199,3 +210,4 @@ and the project uses `versionCode = MAJOR * 10 + MINOR` (`3.9` → `39`).
 - NFC/RFID card database expanded from 37 to 90 entries.
 - French +169 strings, multilingual READMEs.
 - Based on Dolphy 2.6 (GPL v3).
+

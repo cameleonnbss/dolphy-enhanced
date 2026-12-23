@@ -54,11 +54,28 @@ vendor-defined HID device, Dolphy shows a dialog with the VID:PID, the reason
 and a Retry button. The handshake also accepts `FA FA FA FA` version replies,
 tries every interface and endpoint pair, and spaces ElkSmart frames by 2 ms.
 
-Generic USB-serial adapters (CH340, CP2102) cannot send IR in Dolphy: they are
-different chip families with their own serial protocol, not IR dongles. HID IR
-dongles are not supported either. If your adapter is not detected, open an issue
-with its vendor and product ID. The app logs unsupported devices under the
-`UsbIrManager` logcat tag as `vid=0x… pid=0x…`.
+#### HID IR dongles and generic USB-serial chips are not driven
+
+Dolphy does not drive HID IR dongles. These dongles expose a vendor-defined HID
+interface (USB class 3) and use their own report protocol, which Dolphy does
+not implement. This is not a missing detection entry: when such a dongle is
+plugged in, version 3.9 shows a "USB device not supported" dialog with its
+VID:PID. Generic USB-serial chips (CH340/CH341, CP2102, FT232, PL2303) are not
+IR dongles either: they are different chip families with their own serial
+protocol.
+
+Workarounds:
+
+- use a phone with a built-in IR emitter;
+- use one of the supported dongles listed above (ZaZa Remote / Tiqiaa / Tview,
+  or ElkSmart / Ocrustar D552 / D226);
+- if you only have a HID IR dongle, use its vendor app to send IR. Dolphy does
+  not replace that app for HID hardware.
+
+Vendor-defined HID support is out of scope: it would need a separate protocol
+implementation for each dongle family. If your adapter is not detected, open an
+issue with its vendor and product ID. The app logs unsupported devices under
+the `UsbIrManager` logcat tag as `vid=0x… pid=0x…`.
 
 ### Wordlists that do not blow up the phone
 - Bundled packs streamed line by line (`common`, `router_defaults`).
@@ -146,6 +163,13 @@ builds. Run it from the Actions tab (`Run workflow`) when you need it.
 Publishing a GitHub release runs `.github/workflows/release.yml`. That job builds
 the APK from the tagged commit, runs the unit tests, and attaches
 `Dolphy-Enhanced-<tag>-debug.apk` to the release.
+
+The release APK is signed with the debug key. If Android reports
+`INSTALL_PARSE_FAILED_NO_CERTIFICATES` with `SHA-256 digest of contents did not
+verify`, the file is damaged or was modified (partial download, copied or
+re-signed APK): download it again from the release page. If Android reports
+`INSTALL_FAILED_UPDATE_INCOMPATIBLE`, an older build signed with another key is
+installed: uninstall it first.
 
 ## Licence
 
